@@ -1,0 +1,512 @@
+/* ==========================================================================
+   따뜻하고 감성적인 개인 소개 페이지 스타일 (style.css)
+   색감이나 글자 크기를 바꾸고 싶다면 아래 :root 안의 값을 수정하면 됩니다!
+   ========================================================================== */
+
+:root {
+  /* 전체 배경 및 카드 색상 */
+  --bg-main: #faf7f2;        /* 포근한 아이보리(오트밀) 배경 */
+  --bg-soft: #f3ede3;        /* 살짝 더 진한 베이지 섹션 배경 */
+  --bg-card: #ffffff;        /* 깔끔한 흰색 카드 배경 */
+
+  /* 글자 색상 */
+  --text-main: #2f2a26;      /* 진한 에스프레소 색 (눈이 편안한 검정) */
+  --text-muted: #6e655e;     /* 부드러운 회갈색 (설명 문구용) */
+
+  /* 포인트 색상 */
+  --accent: #c86d51;         /* 따뜻한 테라코타(점토빛 주황) */
+  --accent-soft: #f6e7df;    /* 연한 살구빛 뱃지 배경 */
+  --sage: #7c8c73;           /* 차분한 세이지 그린 */
+  --border: #e8dfd3;         /* 은은한 베이지 테두리 */
+
+  /* 글꼴 설정 */
+  --font-sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-serif: "Gowun Batang", "Noto Serif KR", Georgia, serif;
+
+  /* 둥근 모서리와 그림자 */
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --shadow-soft: 0 12px 32px rgba(68, 52, 38, 0.06);
+  --shadow-hover: 0 16px 36px rgba(68, 52, 38, 0.1);
+}
+
+/* 기본 여백 초기화 및 부드러운 스크롤 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 화면 가운데 정렬용 공통 박스 */
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 상단 메뉴바 */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: rgba(250, 247, 242, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.logo .dot {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* 첫 화면 (Hero 섹션) */
+.hero {
+  padding: 84px 0 96px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  align-items: center;
+  gap: 56px;
+}
+
+.greeting-pill {
+  display: inline-block;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  line-height: 1.38;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+.hero-title .highlight {
+  color: var(--accent);
+  position: relative;
+  display: inline-block;
+}
+
+.hero-subtitle {
+  font-size: 1.08rem;
+  color: var(--text-muted);
+  max-width: 540px;
+  margin-bottom: 28px;
+  word-break: keep-all;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+/* 프로필 사진 영역 */
+.hero-photo-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.photo-frame {
+  background-color: var(--bg-card);
+  padding: 14px 14px 18px;
+  border-radius: 28px; /* 모서리가 부드러운 사각 액자 느낌 */
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+}
+
+.photo-frame img,
+.placeholder-avatar {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.photo-caption {
+  margin-top: 12px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* 공통 섹션 스타일 */
+.section {
+  padding: 88px 0;
+}
+
+.section-soft {
+  background-color: var(--bg-soft);
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--sage);
+  margin-bottom: 8px;
+}
+
+.section-heading h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  margin-bottom: 10px;
+}
+
+.section-desc {
+  color: var(--text-muted);
+  font-size: 1rem;
+  word-break: keep-all;
+}
+
+/* 하는 일 카드 (2x2 배치) */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 32px 26px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: var(--accent-soft);
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  word-break: keep-all;
+}
+
+/* 경력 & 주요 프로젝트 레이아웃 */
+.journey-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.sub-heading {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  margin-bottom: 24px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+
+/* 경력 타임라인 */
+.timeline {
+  list-style: none;
+  border-left: 2px solid var(--border);
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  border: 3px solid var(--bg-main);
+}
+
+.timeline-date {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.timeline-content h4 {
+  font-size: 1.06rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.timeline-content p {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  word-break: keep-all;
+}
+
+.timeline-duties {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  word-break: keep-all;
+}
+
+.timeline-duties li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.timeline-duties li::before {
+  content: "·";
+  position: absolute;
+  left: 2px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* 대표 프로젝트 카드 */
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.project-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.project-badge {
+  background-color: #eef2eb;
+  color: var(--sage);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.project-year {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.project-card h4 {
+  font-family: var(--font-serif);
+  font-size: 1.14rem;
+  margin-bottom: 8px;
+}
+
+.project-card p {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  word-break: keep-all;
+}
+
+/* 하단 인용구 배너 */
+.quote-banner {
+  background-color: var(--bg-soft);
+  padding: 68px 0;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.quote-inner blockquote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  color: var(--text-main);
+  max-width: 680px;
+  margin: 0 auto 14px;
+  word-break: keep-all;
+}
+
+.quote-author {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* 바닥글 (푸터) */
+.site-footer {
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.back-to-top {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.back-to-top:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   모바일 & 태블릿 화면 대응 (화면이 좁아질 때 보기 좋게 줄바꿈)
+   ========================================================================== */
+@media (max-width: 860px) {
+  .hero {
+    padding: 56px 0 68px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .tags {
+    justify-content: center;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .journey-layout {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav-links a {
+    font-size: 0.88rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
