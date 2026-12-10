@@ -137,7 +137,7 @@ body {
 }
 
 .hero-title .highlight {
-  color: var(--accent);
+  color: #1a2b4a;
   position: relative;
   display: inline-block;
 }
