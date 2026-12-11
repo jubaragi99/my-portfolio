@@ -34,9 +34,18 @@
   </header>
 
   <main id="top">
-    <!-- 1. 첫 화면 (이름, 한 줄 소개, 프로필 사진 영역) -->
+    <!-- 1. 첫 화면 (프로필 사진, 이름, 한 줄 소개 영역) -->
     <section id="about" class="hero">
-      <div class="container hero-grid">
+      <div class="container hero-profile">
+        <!-- 상단 동그란 프로필 사진 (128px) -->
+        <div class="profile-avatar-wrap">
+          <img
+            src="images/profile.jpg"
+            alt="Kim Hong Soon profile photo"
+            class="profile-avatar"
+          />
+        </div>
+
         <div class="hero-text">
           <span class="greeting-pill">안녕하세요, 반갑습니다 🌿</span>
           <!-- 여기의 이름을 본인의 이름으로 바꿀 수 있어요 -->
@@ -55,14 +64,6 @@
             <span class="tag">#병원플랫폼운영</span>
             <span class="tag">#사업관리</span>
             <span class="tag">#EMR연동시스템</span>
-          </div>
-        </div>
-
-        <!-- 프로필 사진 영역 -->
-        <div class="hero-photo-wrap">
-          <div class="photo-frame">
-            <img src="profile.jpg" alt="Kim Hong Soon 프로필 이미지" />
-            <p class="photo-caption">병원 플랫폼 운영 &amp; 사업관리</p>
           </div>
         </div>
       </div>

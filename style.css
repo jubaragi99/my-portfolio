@@ -106,14 +106,31 @@ body {
 
 /* 첫 화면 (Hero 섹션) */
 .hero {
-  padding: 84px 0 96px;
+  padding: 72px 0 84px;
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.25fr 0.9fr;
+.hero-profile {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 56px;
+  text-align: center;
+  gap: 24px;
+}
+
+/* 상단 동그란 프로필 사진 (128px) */
+.profile-avatar-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.profile-avatar {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--bg-card);
+  box-shadow: var(--shadow-soft);
+  display: block;
 }
 
 .greeting-pill {
@@ -146,13 +163,14 @@ body {
   font-size: 1.08rem;
   color: var(--text-muted);
   max-width: 540px;
-  margin-bottom: 28px;
+  margin: 0 auto 28px;
   word-break: keep-all;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -163,39 +181,6 @@ body {
   font-size: 0.88rem;
   padding: 6px 14px;
   border-radius: 999px;
-}
-
-/* 프로필 사진 영역 */
-.hero-photo-wrap {
-  display: flex;
-  justify-content: center;
-}
-
-.photo-frame {
-  background-color: var(--bg-card);
-  padding: 14px 14px 18px;
-  border-radius: 28px; /* 모서리가 부드러운 사각 액자 느낌 */
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-soft);
-  width: 100%;
-  max-width: 360px;
-  text-align: center;
-}
-
-.photo-frame img,
-.placeholder-avatar {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 18px;
-}
-
-.photo-caption {
-  margin-top: 12px;
-  font-size: 0.84rem;
-  color: var(--text-muted);
 }
 
 /* 공통 섹션 스타일 */
@@ -469,21 +454,6 @@ body {
 @media (max-width: 860px) {
   .hero {
     padding: 56px 0 68px;
-  }
-
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    text-align: center;
-  }
-
-  .hero-subtitle {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .tags {
-    justify-content: center;
   }
 
   .cards-grid {
