@@ -42,11 +42,19 @@ html {
 }
 
 body {
-  background-color: var(--bg-main);
+  background-color: #f7f7f5;
   color: var(--text-main);
   font-family: var(--font-sans);
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  color: #1a2b4a;
+}
+
+p {
+  line-height: 1.7;
 }
 
 /* 화면 가운데 정렬용 공통 박스 */
