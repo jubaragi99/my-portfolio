@@ -42,7 +42,7 @@ html {
 }
 
 body {
-  background-color: #f7f7f5;
+  background-color: #eef3f8, 1.7;
   color: var(--text-main);
   font-family: var(--font-sans);
   line-height: 1.75;
