@@ -76,7 +76,7 @@ p {
 }
 
 .header-inner {
-  display: flex;
+  display: block;
   align-items: center;
   justify-content: space-between;
   height: 70px;
